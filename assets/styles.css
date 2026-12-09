@@ -95,6 +95,9 @@ a.card:hover { transform: translateY(-2px); }
 @media (max-width: 760px) {
   .book { grid-template-columns: 1fr; }
   .cover { max-width: 280px; }
+  /* Landing page: title and the free-plan button before the tall cover. */
+  article.book.landing > .cover { order: 2; }
+  article.book.landing > div:not(.cover) { order: 1; }
 }
 .cover { background: var(--paper-2); box-shadow: var(--shadow); border-radius: 6px; overflow: hidden; }
 h1 { margin-top: 0; }
@@ -239,7 +242,51 @@ form.nl-form button:disabled { opacity: .6; cursor: wait; }
   .nl-interests { flex-direction: column; gap: 0; }
   .nl-check { min-height: 44px; font-size: 1rem; }
   form.nl-form button { width: 100%; min-height: 48px; justify-self: stretch; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn, .cta-bar .btn { width: 100%; }
+  a.text-cta { align-self: flex-start; }
+  .guide { padding-top: 24px; }
 }
+
+a.text-cta {
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  align-self: center;
+  text-underline-offset: 3px;
+}
+.hero-actions .btn { white-space: normal; line-height: 1.35; text-align: center; }
+.guide { padding: 36px 0 12px; max-width: 46rem; }
+.guide h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+.guide h2 { font-size: 1.35rem; margin-top: 1.6em; }
+.guide li { margin: 0.35em 0; }
+.faq-item { border-top: 1px solid var(--rule); padding: 12px 0; }
+.faq-item h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.faq-item p { margin: 0; }
+.related { margin: 0 0 18px; }
+.related ul { margin: 6px 0 0; padding-left: 1.15rem; }
+.related li { margin: 0 0 6px; }
+.cta-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: #f6f1e8;
+  border-top: 4px solid var(--accent-2);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  font-family: system-ui, sans-serif;
+}
+.cta-bar[hidden] { display: none !important; }
+.cta-bar .btn { background: var(--accent-2); color: var(--navy) !important; white-space: normal; line-height: 1.35; text-align: center; }
+.cta-bar .btn:hover { background: #e0a43a; }
+.cta-bar .fine { color: #f6f1e8; margin: 0; }
+body.cta-open { padding-bottom: 88px; }
 
 /* Sticky chip bar covered ~40% of a phone screen and hid focused fields: static on small screens; anchors clear it on desktop. */
 html { scroll-padding-top: 76px; }
