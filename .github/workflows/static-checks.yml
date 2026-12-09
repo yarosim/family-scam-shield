@@ -1,0 +1,41 @@
+# Storefront checks (PNS Global LLC Books). Free public actions only.
+name: static-checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (full history, redacted)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git . --redact --no-banner --exit-code 1
+      - name: Block API keys in client code
+        run: |
+          if grep -rIEn '(sk|rk)_(live|test)_[A-Za-z0-9]{10,}|whsec_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|-----BEGIN (RSA |EC )?PRIVATE KEY-----' --exclude-dir=.git .; then echo "::error::secret-like string found"; exit 1; fi
+      - name: No paid book files in the public site (free Family Safety Plan allowed)
+        run: |
+          if git ls-files | grep -Ei '[.](pdf|epub|docx|zip)$' | grep -vE '^assets/family-safety-plan[.]pdf$'; then echo "::error::book/download file committed to the public Pages site; deliver through the paygate"; exit 1; fi
+      - name: Every page has CSP meta and viewport
+        run: |
+          miss=$(grep -L 'Content-Security-Policy' *.html || true); vp=$(grep -L 'name="viewport"' *.html || true)
+          if [ -n "$miss$vp" ]; then echo "CSP missing: $miss"; echo "viewport missing: $vp"; exit 1; fi
+      - name: External scripts must have SRI
+        run: |
+          bad=$(grep -rIEho '<script[^>]+src="https?://[^"]+"[^>]*>' --include=*.html . | grep -v 'integrity=' || true)
+          if [ -n "$bad" ]; then echo "$bad"; echo "::error::external script without integrity="; exit 1; fi
+      - name: Link check (lychee; Amazon checked by the weekly owner-run script)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,403,429 --exclude 'amazon\.com' --exclude 'amzn\.' --exclude 'app\.kit\.com/forms' './**/*.html'
+          fail: true
