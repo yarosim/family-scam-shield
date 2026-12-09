@@ -228,3 +228,22 @@ form.nl-form button:disabled { opacity: .6; cursor: wait; }
 .excerpt { background: var(--paper-2); border: 1px solid var(--rule); padding: 18px 22px; margin: 18px 0; }
 .excerpt blockquote { border-left: 4px solid var(--accent-2); margin: 12px 0; padding: 4px 14px; }
 
+
+/* Reader Notes fixes (8 Dec 2026, after test) */
+.nl-status.nl-error { color: #a12622; }
+.nl-guard { margin-top: 8px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; overflow: hidden; }
+.nl-guard iframe { border: 0; display: block; max-width: 100%; }
+.nl-interests legend { padding: 0 6px; }
+.nl-check { min-height: 32px; }
+@media (max-width: 640px) {
+  .nl-interests { flex-direction: column; gap: 0; }
+  .nl-check { min-height: 44px; font-size: 1rem; }
+  form.nl-form button { width: 100%; min-height: 48px; justify-self: stretch; }
+}
+
+/* Sticky chip bar covered ~40% of a phone screen and hid focused fields: static on small screens; anchors clear it on desktop. */
+html { scroll-padding-top: 76px; }
+@media (max-width: 760px) {
+  .topic-nav { position: static; backdrop-filter: none; }
+  html { scroll-padding-top: 0; }
+}
