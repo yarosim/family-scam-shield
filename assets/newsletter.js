@@ -23,7 +23,7 @@
       guardBox.appendChild(f);
       form.appendChild(guardBox);
       window.addEventListener("message", function (ev) {
-        if (!ev.data || ev.data.name !== "ckjs:guard:size" || ev.origin.indexOf("kit.com") < 0) return;
+        if (!ev.data || ev.data.name !== "ckjs:guard:size" || !/^https:\/\/([a-z0-9-]+\.)*kit\.com$/.test(ev.origin)) return;
         if (ev.data.height) f.height = String(Math.min(Number(ev.data.height) || 500, 620));
       });
       say("One quick security check, then you are signed up. Tap the box below.", false);
@@ -44,7 +44,9 @@
         .then(function (data) {
           var st = data && data.status;
           if (st === "success") {
-            window.location.href = form.getAttribute("data-thanks") || "thanks.html";
+            var thanks = form.getAttribute("data-thanks") || "thanks.html";
+            try { var tu = new URL(thanks, window.location.href); if (tu.origin !== window.location.origin) thanks = "thanks.html"; } catch (e) { thanks = "thanks.html"; }
+            window.location.href = thanks;
           } else if (st === "quarantined" && data.url) {
             showGuard(data.url);
             if (button) button.disabled = false;
