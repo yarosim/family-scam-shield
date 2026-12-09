@@ -201,6 +201,224 @@
       "price_usd": "21.99",
       "url": "",
       "enabled": false
+    },
+    "the-pause-rule-companion-pdf": {
+      "title": "The Pause Rule - Companion Workbook (PDF)",
+      "book_id": "FSS-01",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/the-pause-rule",
+      "enabled": false,
+      "held": false
+    },
+    "lock-the-front-door-companion-pdf": {
+      "title": "Lock the Front Door - Companion Workbook (PDF)",
+      "book_id": "FSS-02",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "after-the-call-companion-pdf": {
+      "title": "After the Call - Companion Workbook (PDF)",
+      "book_id": "FSS-03",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "trusted-hands-companion-pdf": {
+      "title": "Trusted Hands - Companion Workbook (PDF)",
+      "book_id": "FSS-04",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "before-the-open-companion-pdf": {
+      "title": "Before the Open - Companion Workbook (PDF)",
+      "book_id": "DTP-01",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/before-the-open",
+      "enabled": false,
+      "held": false
+    },
+    "read-the-candles-companion-pdf": {
+      "title": "Read the Candles - Companion Workbook (PDF)",
+      "book_id": "DTP-02",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "confirm-the-move-companion-pdf": {
+      "title": "Confirm the Move - Companion Workbook (PDF)",
+      "book_id": "DTP-03",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "trade-the-plan-companion-pdf": {
+      "title": "Trade the Plan - Companion Workbook (PDF)",
+      "book_id": "DTP-04",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "cyber-safety-made-simple-companion-pdf": {
+      "title": "Cyber Safety Made Simple - Companion Workbook (PDF)",
+      "book_id": "LEG-CYB-PLAYBOOK",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/cyber-defense-playbook",
+      "enabled": false,
+      "held": false
+    },
+    "forensic-footprints-companion-pdf": {
+      "title": "Forensic Footprints - Companion Workbook (PDF)",
+      "book_id": "LEG-CYB-FORENSIC",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/forensic-footprints",
+      "enabled": false,
+      "held": false
+    },
+    "strategies-for-non-tech-leaders-companion-pdf": {
+      "title": "Cyber Safety Made Simple - Companion Workbook (PDF)",
+      "book_id": "CSMS-02",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/strategies-for-non-tech-leaders",
+      "enabled": false,
+      "held": false
+    },
+    "cybersecurity-at-home-companion-pdf": {
+      "title": "Cybersecurity at Home - Companion Workbook (PDF)",
+      "book_id": "LEG-CYB-HOME",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/cybersecurity-at-home",
+      "enabled": false,
+      "held": false
+    },
+    "ai-for-everyday-use-companion-pdf": {
+      "title": "AI for Everyday Use - Companion Workbook (PDF)",
+      "book_id": "LEG-AI-EVERYDAY",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/ai-for-everyday-use",
+      "enabled": false,
+      "held": false
+    },
+    "thinking-humans-and-ai-companion-pdf": {
+      "title": "Thinking Humans and AI - Companion Workbook (PDF)",
+      "book_id": "LEG-THINKING-AI",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/thinking-humans-and-ai",
+      "enabled": false,
+      "held": false
+    },
+    "seniors-guide-to-chatgpt-companion-pdf": {
+      "title": "The Senior's Guide to ChatGPT - Companion Workbook (PDF)",
+      "book_id": "LEG-SENIORS-CHATGPT",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/seniors-guide-to-chatgpt",
+      "enabled": false,
+      "held": false
+    },
+    "quiet-lamp-companion-pdf": {
+      "title": "Quiet Lamp - Companion Workbook (PDF)",
+      "book_id": "QL-01",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/quiet-lamp",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Held: originality/copyright rework (ed3) and KDP Kindle block"
+    },
+    "money-made-simple-companion-pdf": {
+      "title": "Money Made Simple - Companion Workbook (PDF)",
+      "book_id": "LEG-MONEY",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/money-made-simple",
+      "enabled": false,
+      "held": false
+    },
+    "building-a-path-companion-pdf": {
+      "title": "Building A Path - Companion Workbook (PDF)",
+      "book_id": "LEG-PATH",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/building-a-path",
+      "enabled": false,
+      "held": false
+    },
+    "beginners-guide-to-openclaw-companion-pdf": {
+      "title": "The Beginner's Guide to OpenClaw - Companion Workbook (PDF)",
+      "book_id": "LEG-OPENCLAW",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/beginners-guide-to-openclaw",
+      "enabled": false,
+      "held": false
+    },
+    "automate-to-elevate-companion-pdf": {
+      "title": "Automate to Elevate - Companion Workbook (PDF)",
+      "book_id": "EXT-PAPERCLIP",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/automate-to-elevate",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Held: Kindle not yet live on KDP"
+    },
+    "30-days-of-faith-and-focus-companion-pdf": {
+      "title": "30 Days of Faith & Focus - Companion Workbook (PDF)",
+      "book_id": "LEG-FAITH",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "https://pns-books-paygate.yarosimpro.workers.dev/buy/30-days-of-faith-and-focus",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Held: originality/copyright rework (ed3) and KDP Kindle block"
+    },
+    "brunos-busy-day-companion-pdf": {
+      "title": "Bruno's Busy Day - Companion Workbook (PDF)",
+      "book_id": "LEGACY-S5",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
+    },
+    "find-it-in-the-bible-stories-companion-pdf": {
+      "title": "Find It in the Bible Stories! - Companion Workbook (PDF)",
+      "book_id": "CONCEPT-BIBLE-HP",
+      "type": "digital-pdf-companion",
+      "price_usd": "4.99",
+      "url": "",
+      "enabled": false,
+      "held": true,
+      "hold_reason": "Book not yet published; no companion yet"
     }
   }
 }
