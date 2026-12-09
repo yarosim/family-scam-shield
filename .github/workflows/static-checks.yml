@@ -43,5 +43,7 @@ jobs:
       - name: Link check (lychee; Amazon checked by the weekly owner-run script)
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --accept 200,206,403,429 --exclude 'amazon\.com' --exclude 'amzn\.' --exclude 'app\.kit\.com/forms' './**/*.html'
+          # Own-origin URLs added in this change 404 until merge: the three new guides,
+          # and catalog-og.png (the previous generic card, kept for other books).
+          args: --no-progress --accept 200,206,403,429 --exclude 'amazon\.com' --exclude 'amzn\.' --exclude 'app\.kit\.com/forms' --exclude 'https://yarosim\.github\.io/family-scam-shield/(how-to-talk-to-your-parents-about-scams|family-scam-safety-plan-printable|code-word-for-family-scam-protection)\.html' --exclude 'https://yarosim\.github\.io/family-scam-shield/assets/catalog-og\.png' './**/*.html'
           fail: true
