@@ -12,7 +12,11 @@
       status.classList.toggle("nl-error", !!isError);
       status.setAttribute("role", isError ? "alert" : "status");
     }
+    var GUARD_HOST_RE = /^https:\/\/([a-z0-9-]+\.)*(kit\.com|convertkit\.com)(\/|$)/i;
     function showGuard(url) {
+      // Only ever frame Kit's own https pages (the URL comes from the network response).
+      if (typeof url !== "string" || !GUARD_HOST_RE.test(url)) { say("Something went wrong. Please try again, or email pnsgloballlc@gmail.com.", true); return; }
+      var guardOrigin = new URL(url).origin;
       // Kit sometimes asks for a quick human check. Show it right here instead of leaving the page.
       if (guardBox) guardBox.remove();
       guardBox = document.createElement("div");
@@ -23,7 +27,7 @@
       guardBox.appendChild(f);
       form.appendChild(guardBox);
       window.addEventListener("message", function (ev) {
-        if (!ev.data || ev.data.name !== "ckjs:guard:size" || ev.origin.indexOf("kit.com") < 0) return;
+        if (ev.source !== f.contentWindow || ev.origin !== guardOrigin || !ev.data || ev.data.name !== "ckjs:guard:size") return;
         if (ev.data.height) f.height = String(Math.min(Number(ev.data.height) || 500, 620));
       });
       say("One quick security check, then you are signed up. Tap the box below.", false);
@@ -44,7 +48,9 @@
         .then(function (data) {
           var st = data && data.status;
           if (st === "success") {
-            window.location.href = form.getAttribute("data-thanks") || "thanks.html";
+            var next = form.getAttribute("data-thanks") || "";
+            // Same-site page names only (no schemes, no other hosts).
+            window.location.href = /^[a-z0-9-]+\.html$/i.test(next) ? next : "thanks.html";
           } else if (st === "quarantined" && data.url) {
             showGuard(data.url);
             if (button) button.disabled = false;
