@@ -10,10 +10,11 @@ on:
 permissions:
   contents: read
 jobs:
-  checks:
+  secret-scan:
+    name: secret-scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
       - name: gitleaks (full history, redacted)
@@ -23,6 +24,11 @@ jobs:
       - name: Block API keys in client code
         run: |
           if grep -rIEn '(sk|rk)_(live|test)_[A-Za-z0-9]{10,}|whsec_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|-----BEGIN (RSA |EC )?PRIVATE KEY-----' --exclude-dir=.git .; then echo "::error::secret-like string found"; exit 1; fi
+  site-checks:
+    name: site-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: No paid book files in the public site (free Family Safety Plan allowed)
         run: |
           if git ls-files | grep -Ei '[.](pdf|epub|docx|zip)$' | grep -vE '^assets/family-safety-plan[.]pdf$'; then echo "::error::book/download file committed to the public Pages site; deliver through the paygate"; exit 1; fi
@@ -35,7 +41,7 @@ jobs:
           bad=$(grep -rIEho '<script[^>]+src="https?://[^"]+"[^>]*>' --include=*.html . | grep -v 'integrity=' || true)
           if [ -n "$bad" ]; then echo "$bad"; echo "::error::external script without integrity="; exit 1; fi
       - name: Link check (lychee; Amazon checked by the weekly owner-run script)
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --no-progress --accept 200,206,403,429 --exclude 'amazon\.com' --exclude 'amzn\.' --exclude 'app\.kit\.com/forms' './**/*.html'
           fail: true
